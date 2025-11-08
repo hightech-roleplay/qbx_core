@@ -4,8 +4,8 @@ CREATE TABLE IF NOT EXISTS `players` (
   `cid` int(11) DEFAULT NULL,
   `license` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
-  `money` text NOT NULL,
   `charinfo` text DEFAULT NULL,
+  `money` text NOT NULL,
   `job` text NOT NULL,
   `gang` text DEFAULT NULL,
   `position` text NOT NULL,
@@ -13,18 +13,13 @@ CREATE TABLE IF NOT EXISTS `players` (
   `inventory` longtext DEFAULT NULL,
   `phone_number` VARCHAR(20) DEFAULT NULL,
   `last_updated` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `last_logged_out` timestamp NULL DEFAULT NULL,
+  `userId` INT UNSIGNED DEFAULT NULL,
   PRIMARY KEY (`citizenid`),
   KEY `id` (`id`),
   KEY `last_updated` (`last_updated`),
   KEY `license` (`license`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-ALTER TABLE `players`
-ADD COLUMN IF NOT EXISTS `last_logged_out` timestamp NULL DEFAULT NULL AFTER `last_updated`,
-MODIFY COLUMN `name` varchar(255) NOT NULL COLLATE utf8mb4_unicode_ci;
-
-ALTER TABLE `players`
-ADD COLUMN IF NOT EXISTS `userId` INT UNSIGNED DEFAULT NULL AFTER `id`;
 
 CREATE TABLE IF NOT EXISTS `bans` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
